@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SkillSwap : échange de compétences entre étudiants.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<title>Tableau de bord – SkillSwap</title>
+</head>
+<body data-page="dashboard">
+<div id="site-nav"></div>
+<main class="container">
+  <div class="page-header"><h1>Tableau de bord</h1><p>Gérez vos annonces et vos échanges</p></div>
+  <div class="dash">
+    <aside class="card dash-side">
+      <div class="profile"><i class="fas fa-user-circle big" aria-hidden="true"></i><h2 id="p-name" style="font-size:1.2rem"></h2><p id="p-bio" class="muted" style="font-size:.9rem"></p><p class="muted"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> <span id="p-city"></span></p></div>
+      <nav aria-label="Sections du tableau de bord"><ul class="dash-nav">
+        <li><a href="#mes-annonces" class="active"><i class="fas fa-bullhorn"></i> Mes annonces</a></li>
+        <li><a href="#mes-messages"><i class="fas fa-envelope"></i> Mes messages</a></li>
+        <li><a href="#parametres"><i class="fas fa-cog"></i> Paramètres</a></li>
+        <li><a href="#aide"><i class="fas fa-question-circle"></i> Aide</a></li>
+      </ul></nav>
+    </aside>
+    <div class="dash-main">
+      <section id="mes-annonces" class="dash-sec active">
+        <div class="sec-head"><h2>Mes annonces</h2><a class="btn btn-primary" href="publier.html">Nouvelle annonce</a></div>
+        <div class="stat-cards">
+          <div class="card stat-card"><h3>Annonces actives</h3><div class="v" id="stat-active">0</div></div>
+          <div class="card stat-card"><h3>Messages</h3><div class="v" id="stat-messages">0</div></div>
+          <div class="card stat-card"><h3>Non lus</h3><div class="v" id="stat-unread">0</div></div>
+          <div class="card stat-card"><h3>Échanges terminés</h3><div class="v">0</div></div>
+        </div>
+        <div class="ads" id="my-ads"></div>
+      </section>
+      <section id="mes-messages" class="dash-sec"><div class="sec-head"><h2>Mes messages</h2></div><div id="msgs"></div></section>
+      <section id="parametres" class="dash-sec">
+        <div class="sec-head"><h2>Paramètres du compte</h2></div>
+        <form id="settings" class="card form-card">
+          <div class="form-group"><label for="s-name">Nom complet</label><input id="s-name" name="name" required></div>
+          <div class="form-group"><label for="s-email">E-mail</label><input id="s-email" name="email" type="email"></div>
+          <div class="form-group"><label for="s-city">Ville</label><input id="s-city" name="city"></div>
+          <div class="form-group"><label for="s-bio">Bio</label><textarea id="s-bio" name="bio" rows="4"></textarea></div>
+          <button class="btn btn-primary" type="submit">Enregistrer</button>
+          <p class="saved" id="saved" role="status"></p>
+        </form>
+      </section>
+      <section id="aide" class="dash-sec">
+        <div class="sec-head"><h2>Aide et support</h2></div>
+        <div class="card help-item"><h3>Comment fonctionne SkillSwap ?</h3><p class="muted">Vous proposez d'enseigner une compétence et, en échange, vous recevez des cours dans un autre domaine.</p></div>
+        <div class="card help-item"><h3>Comment sécuriser un échange ?</h3><p class="muted">Pour une première rencontre, choisissez un lieu public ou une séance en ligne.</p></div>
+        <div class="card help-item"><h3>Où sont stockées mes données ?</h3><p class="muted">Dans votre navigateur (localStorage). Rien n'est envoyé à un serveur.</p></div>
+      </section>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

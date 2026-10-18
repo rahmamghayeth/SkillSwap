@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SkillSwap : échange de compétences entre étudiants.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<title>SkillSwap : échangez vos compétences</title>
+</head>
+<body data-page="index">
+<div id="site-nav"></div>
+<main>
+<section class="hero container">
+  <h1>Échangez vos compétences entre étudiants</h1>
+  <p>Enseignez ce que vous savez, apprenez ce que vous aimez. Du code à la cuisine, de la musique aux langues, sans argent.</p>
+  <div class="hero-btns"><a class="btn btn-primary" href="annonces.html"><i class="fas fa-book"></i> Parcourir les annonces</a><a class="btn btn-outline" href="publier.html">Publier une annonce</a></div>
+  <div class="stats">
+    <div class="stat"><strong id="stat-ads">0</strong><span>annonces</span></div>
+    <div class="stat"><strong id="stat-offer">0</strong><span>compétences proposées</span></div>
+    <div class="stat"><strong id="stat-seek">0</strong><span>compétences recherchées</span></div>
+  </div>
+</section>
+<section class="section"><div class="container">
+  <h2>Comment ça marche</h2><p class="muted">Trois étapes pour commencer un échange</p>
+  <div class="steps">
+    <div><b>1</b><h3>Publiez</h3><p>Dites ce que vous pouvez enseigner ou ce que vous voulez apprendre.</p></div>
+    <div><b>2</b><h3>Trouvez</h3><p>Filtrez les annonces pour repérer l'étudiant qui a le profil inverse du vôtre.</p></div>
+    <div><b>3</b><h3>Échangez</h3><p>Fixez des séances ensemble. Chacun enseigne, chacun apprend.</p></div>
+  </div>
+</div></section>
+<section class="section"><div class="container">
+  <h2>Explorer par domaine</h2><p class="muted">Cliquez sur un domaine pour voir les annonces correspondantes</p>
+  <div class="cats" id="cats"></div>
+</div></section>
+<section class="section"><div class="container">
+  <h2>Ce qu'en disent les étudiants</h2><p class="muted">Témoignages fictifs, à remplacer par de vrais retours</p>
+  <div class="quotes">
+    <blockquote class="card quote"><p>« J'ai échangé du tutorat en Python contre des cours de guitare. Je code et je joue. »</p><strong>Marie D.</strong><br><small class="muted">Étudiante en informatique</small></blockquote>
+    <blockquote class="card quote"><p>« Je pratique le français avec des locuteurs natifs et je leur enseigne le japonais. »</p><strong>Yuki T.</strong><br><small class="muted">Étudiant en gestion</small></blockquote>
+    <blockquote class="card quote"><p>« J'ai appris Photoshop, amélioré mon oral et rencontré des gens formidables. »</p><strong>Lucas M.</strong><br><small class="muted">Étudiant en marketing</small></blockquote>
+  </div>
+</div></section>
+<section class="section cta"><div class="container">
+  <h2>Prêt à échanger ?</h2><p class="muted">C'est gratuit et ça prend deux minutes.</p>
+  <a class="btn btn-primary" href="publier.html">Publier ma première annonce</a>
+</div></section>
+</main>
+<div id="site-footer"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

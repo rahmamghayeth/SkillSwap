@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SkillSwap : échange de compétences entre étudiants.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<title>Annonces – SkillSwap</title>
+</head>
+<body data-page="annonces">
+<div id="site-nav"></div>
+<main class="container">
+  <div class="page-header"><h1>Annonces</h1><p>Compétences proposées et recherchées par les étudiants</p></div>
+  <form class="card filters" role="search" onsubmit="return false">
+    <div class="field"><label for="f-q">Recherche</label><input id="f-q" type="search" placeholder="Python, guitare, anglais…"></div>
+    <div class="field"><label for="f-type">Type</label><select id="f-type"><option value="all">Toutes les annonces</option><option value="propose">Je propose</option><option value="cherche">Je cherche</option></select></div>
+    <div class="field"><label for="f-domain">Domaine</label><select id="f-domain"></select></div>
+    <button type="button" id="reset" class="btn btn-outline">Réinitialiser</button>
+  </form>
+  <p class="result-count" id="count" aria-live="polite"></p>
+  <div class="ads" id="ads"></div>
+</main>
+<div id="site-footer"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
