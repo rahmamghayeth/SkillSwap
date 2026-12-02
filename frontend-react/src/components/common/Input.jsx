@@ -1,3 +1,4 @@
+
 import { errorText, inputBase, inputError, label as labelClass } from "../../styles";
 
 export default function Input({ label, id, name, error, hint, className = "", ...props }) {

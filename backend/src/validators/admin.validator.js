@@ -23,3 +23,22 @@ export const updateUserSchema = z.object({
   status: z.enum(["active", "suspended"], { invalid_type_error: "status must be active or suspended" }),
   reason: z.string({ invalid_type_error: "reason must be a string" }).trim().max(300, "reason must be at most 300 characters").optional()
 });
+
+export const listAdminExchangesSchema = z.object({
+  status: z.enum(["pending", "accepted", "rejected", "cancelled", "completed"], { invalid_type_error: "status is invalid" }).optional(),
+  page: positiveInteger("page", "1", 2147483647),
+  limit: positiveInteger("limit", "20", 50)
+});
+
+export const listReportsSchema = z.object({
+  status: z.enum(["open", "resolved", "dismissed"], { invalid_type_error: "status is invalid" }).optional(),
+  page: positiveInteger("page", "1", 2147483647),
+  limit: positiveInteger("limit", "20", 50)
+});
+
+export const reportIdParamsSchema = userIdParamsSchema;
+
+export const updateReportSchema = z.object({
+  status: z.enum(["resolved", "dismissed"], { invalid_type_error: "status is invalid" }),
+  resolutionNote: z.string({ invalid_type_error: "resolutionNote must be a string" }).trim().max(500, "resolutionNote must be at most 500 characters").optional()
+});
