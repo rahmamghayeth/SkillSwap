@@ -10,14 +10,16 @@ process.env.COOKIE_SAMESITE = "lax";
 process.env.GENERAL_RATE_LIMIT_MAX = "300";
 process.env.AUTH_RATE_LIMIT_MAX = "10";
 
-const [{ default: request }, { default: bcrypt }, { default: jwt }, { default: mongoose }, { default: app }, { default: connectDB }, { default: User }] = await Promise.all([
+const [{ default: request }, { default: bcrypt }, { default: jwt }, { default: mongoose }, { default: app }, { default: connectDB }, { default: User }, { default: Exchange }, { default: Report }] = await Promise.all([
   import("supertest"),
   import("bcryptjs"),
   import("jsonwebtoken"),
   import("mongoose"),
   import("../src/app.js"),
   import("../src/config/db.js"),
-  import("../src/models/User.js")
+  import("../src/models/User.js"),
+  import("../src/models/Exchange.js"),
+  import("../src/models/Report.js")
 ]);
 
 const password = "correct horse battery staple";
@@ -84,12 +86,12 @@ async function mobileRegister(email = nextEmail()) {
 before(async () => {
   if (databaseAvailable) {
     await connectDB({ serverSelectionTimeoutMS: 2000 });
-    await User.init();
+    await Promise.all([User.init(), Exchange.init(), Report.init()]);
   }
 });
 
 afterEach(async () => {
-  if (databaseAvailable) await User.deleteMany({});
+  if (databaseAvailable) await Promise.all([Report.deleteMany({}), Exchange.deleteMany({}), User.deleteMany({})]);
 });
 
 after(async () => {
@@ -311,6 +313,92 @@ databaseTest("admin routes enforce roles, search, filters, pagination, and suspe
   assert.equal(invalid.status, 400);
   assert.equal(invalid.body.code, "VALIDATION_ERROR");
   for (const response of [listed, suspended, reactivated]) assertNoPassword(response.body);
+});
+
+databaseTest("admin dashboard returns the statistics contract and protects access", async () => {
+  const admin = await createAdmin();
+  const student = await mobileRegister();
+  const adminToken = jwt.sign({ sub: String(admin._id) }, process.env.JWT_SECRET, { algorithm: "HS256", expiresIn: "7d" });
+
+  const anonymous = await request(app).get("/api/admin/dashboard");
+  const forbidden = await request(app)
+    .get("/api/admin/dashboard")
+    .set("Authorization", `Bearer ${student.body.token}`);
+  const dashboard = await request(app)
+    .get("/api/admin/dashboard")
+    .set("Authorization", `Bearer ${adminToken}`);
+
+  assert.equal(anonymous.status, 401);
+  assert.equal(forbidden.status, 403);
+  assert.equal(dashboard.status, 200);
+  assert.deepEqual(dashboard.body.stats, {
+    users: { total: 2, students: 1, suspended: 0, newLast7Days: 2 },
+    skills: { total: 0, offered: 0, wanted: 0 },
+    exchanges: { total: 0, pending: 0, accepted: 0, rejected: 0, cancelled: 0, completed: 0 },
+    reports: { open: 0 },
+    reviews: { total: 0 }
+  });
+});
+
+databaseTest("admin exchanges lists and filters all exchanges", async () => {
+  const admin = await createAdmin();
+  const requester = await User.create({ firstName: "Requester", lastName: "User", email: nextEmail("requester"), password: await bcrypt.hash(password, 12) });
+  const receiver = await User.create({ firstName: "Receiver", lastName: "User", email: nextEmail("receiver"), password: await bcrypt.hash(password, 12) });
+  const adminToken = jwt.sign({ sub: String(admin._id) }, process.env.JWT_SECRET, { algorithm: "HS256", expiresIn: "7d" });
+  await Exchange.create({
+    requesterId: requester._id,
+    receiverId: receiver._id,
+    offeredSkill: new mongoose.Types.ObjectId(),
+    targetSkill: new mongoose.Types.ObjectId(),
+    offeredSnapshot: { name: "French", title: "French tutoring", category: "languages", level: "beginner", type: "offered" },
+    targetSnapshot: { name: "Design", title: "Design tutoring", category: "art_design", level: "beginner", type: "wanted" },
+    status: "accepted"
+  });
+
+  const listed = await request(app).get("/api/admin/exchanges").set("Authorization", `Bearer ${adminToken}`);
+  const filtered = await request(app).get("/api/admin/exchanges").query({ status: "accepted" }).set("Authorization", `Bearer ${adminToken}`);
+
+  assert.equal(listed.status, 200);
+  assert.equal(listed.body.pagination.total, 1);
+  assert.equal(listed.body.exchanges[0].requester.firstName, "Requester");
+  assert.equal(listed.body.exchanges[0].receiver.firstName, "Receiver");
+  assert.equal(filtered.status, 200);
+  assert.equal(filtered.body.exchanges[0].status, "accepted");
+});
+
+databaseTest("students can report users and admins can process reports", async () => {
+  const reporter = await mobileRegister(nextEmail("reporter"));
+  const reported = await mobileRegister(nextEmail("reported"));
+  const admin = await createAdmin();
+  const adminToken = jwt.sign({ sub: String(admin._id) }, process.env.JWT_SECRET, { algorithm: "HS256", expiresIn: "7d" });
+  const payload = { reportedUserId: reported.body.user.id, reason: "harassment", description: "Repeated unwanted messages" };
+
+  const created = await request(app).post("/api/reports").set("Authorization", `Bearer ${reporter.body.token}`).send(payload);
+  const duplicate = await request(app).post("/api/reports").set("Authorization", `Bearer ${reporter.body.token}`).send(payload);
+  const listed = await request(app).get("/api/admin/reports").query({ status: "open" }).set("Authorization", `Bearer ${adminToken}`);
+  const reportId = listed.body.reports[0].id;
+  const resolved = await request(app)
+    .put(`/api/admin/reports/${reportId}`)
+    .set("Authorization", `Bearer ${adminToken}`)
+    .send({ status: "resolved", resolutionNote: "Reviewed and addressed" });
+  const repeated = await request(app)
+    .put(`/api/admin/reports/${reportId}`)
+    .set("Authorization", `Bearer ${adminToken}`)
+    .send({ status: "resolved" });
+  const resolvedList = await request(app).get("/api/admin/reports").query({ status: "resolved" }).set("Authorization", `Bearer ${adminToken}`);
+
+  assert.equal(created.status, 201);
+  assert.equal(duplicate.status, 409);
+  assert.equal(duplicate.body.code, "DUPLICATE_REPORT");
+  assert.equal(listed.status, 200);
+  assert.equal(listed.body.reports[0].reporter.id, reporter.body.user.id);
+  assert.equal(listed.body.reports[0].reported.id, reported.body.user.id);
+  assert.equal(resolved.status, 200);
+  assert.equal(resolved.body.report.status, "resolved");
+  assert.equal(resolved.body.report.resolvedBy.id, String(admin._id));
+  assert.equal(repeated.status, 409);
+  assert.equal(repeated.body.code, "INVALID_TRANSITION");
+  assert.equal(resolvedList.body.pagination.total, 1);
 });
 
 databaseTest("malformed JSON and missing routes return standard JSON errors", async () => {
