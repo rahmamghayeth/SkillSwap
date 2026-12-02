@@ -1,0 +1,2 @@
+import 'package:skillswap_mobile/core/network/api_client.dart';
+class ReportService { ReportService(this._api); final ApiClient _api; Future<void> create({required String reportedUserId,required String reason,String? description}) async { await _api.post('/reports',data:{'reportedUserId':reportedUserId,'reason':reason,if(description!=null&&description.trim().isNotEmpty)'description':description.trim()}); } }

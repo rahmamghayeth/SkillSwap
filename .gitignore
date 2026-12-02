@@ -1,0 +1,54 @@
+# Dependances JavaScript et artefacts de compilation
+node_modules/
+dist/
+build/
+coverage/
+.cache/
+.vite/
+
+# Variables d'environnement et secrets locaux
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+service-account*.json
+firebase-adminsdk-*.json
+
+# Journaux, rapports et bases de donnees locales
+*.log
+logs/
+*.sqlite
+*.sqlite3
+*.db
+test-results/
+playwright-report/
+
+# Fichiers IDE et systeme
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Flutter/Dart : fichiers generes et configuration propre a la machine
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.gradle/
+frontend-flutter/android/local.properties
+frontend-flutter/ios/Flutter/Generated.xcconfig
+frontend-flutter/ios/Flutter/flutter_export_environment.sh
+
+# Documentation interne non destinee au depot publie
+/docs/
+/SkillSwap-docs/
+/ARCHITECTURE.md
+/PROJECT_STATUS.md

@@ -1,0 +1,10 @@
+export const btn = "inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3 font-semibold text-ink transition duration-200 hover:-translate-y-0.5 hover:bg-brand-hover focus:outline-none focus:ring-4 focus:ring-brand-soft disabled:cursor-not-allowed disabled:opacity-60";
+export const btnSecondary = "inline-flex items-center justify-center gap-2 rounded-lg border-2 border-line bg-transparent px-6 py-3 font-semibold text-ink transition duration-200 hover:-translate-y-0.5 hover:border-ink focus:outline-none focus:ring-4 focus:ring-brand-soft disabled:cursor-not-allowed disabled:opacity-60";
+export const btnDanger = "inline-flex items-center justify-center gap-2 rounded-lg bg-danger px-6 py-3 font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-red-500 focus:outline-none focus:ring-4 focus:ring-red-100 disabled:cursor-not-allowed disabled:opacity-60";
+export const card = "rounded-xl border border-line bg-surface shadow-sm";
+export const inputBase = "w-full rounded-lg border border-line bg-surface px-4 py-3 text-ink outline-none transition focus:border-brand-mid focus:ring-4 focus:ring-brand-soft";
+export const inputError = "border-danger focus:border-danger focus:ring-red-100";
+export const label = "block text-sm font-semibold text-ink";
+export const errorText = "text-sm font-medium text-danger";
+export const badgeActive = "border border-transparent bg-offered-bg text-ink";
+export const badgeSuspended = "border border-red-200 bg-red-50 text-red-700";

@@ -1,0 +1,2 @@
+import 'package:skillswap_mobile/core/network/api_client.dart'; import 'package:skillswap_mobile/core/network/api_exception.dart'; import 'package:skillswap_mobile/models/student_dashboard.dart';
+class DashboardService { DashboardService(this._api); final ApiClient _api; Future<StudentDashboard> student() async { final r=await _api.get('/users/me/dashboard'); if(r != null)return StudentDashboard.fromJson(Map<dynamic, dynamic>.from(r)); throw const ApiException(status:0,code:'INVALID_RESPONSE',message:'Réponse du serveur invalide.'); } }
