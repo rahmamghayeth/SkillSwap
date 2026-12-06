@@ -4,6 +4,10 @@ function initialsFor(user) {
   return `${user?.firstName?.[0] || ""}${user?.lastName?.[0] || ""}`.toUpperCase() || "?";
 }
 
+function isProfileImage(value) {
+  return /^https:\/\//i.test(value || "") || /^data:image\/(?:png|jpeg|webp);base64,[a-z0-9+/]+={0,2}$/i.test(value || "");
+}
+
 export default function Avatar({ user, size = "md" }) {
   const [failedImageUrl, setFailedImageUrl] = useState("");
   const sizeClasses = {
@@ -12,7 +16,7 @@ export default function Avatar({ user, size = "md" }) {
     lg: "h-20 w-20 text-2xl"
   };
   const imageUrl = user?.profilePicture;
-  const hasImage = /^https:\/\//i.test(imageUrl || "") && failedImageUrl !== imageUrl;
+  const hasImage = isProfileImage(imageUrl) && failedImageUrl !== imageUrl;
 
   return hasImage ? (
     <img src={imageUrl} alt="" onError={() => setFailedImageUrl(imageUrl)} className={`${sizeClasses[size] || sizeClasses.md} shrink-0 rounded-full object-cover`} />

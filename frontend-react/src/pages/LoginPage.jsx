@@ -30,7 +30,7 @@ export default function LoginPage() {
     <section className="mx-auto max-w-md py-6 sm:py-12">
       <div className={card + " p-6 sm:p-8"}>
         <h1 className="text-3xl font-bold text-ink">Bon retour</h1>
-        <p className="mt-2 text-ink-soft">Connectez-vous pour retrouver votre espace SkillSwap.</p>
+        <p className="mt-2 text-ink-soft">Connectez-vous pour retrouver votre espace LinkUp.</p>
         <div className="mt-7"><LoginForm onSubmit={handleSubmit} submitting={submitting} serverError={serverError} /></div>
         <p className="mt-6 text-center text-sm text-ink-soft">Pas encore de compte ? <Link to="/signup" className="font-semibold text-ink underline decoration-brand decoration-2 underline-offset-4">Inscrivez-vous</Link></p>
       </div>

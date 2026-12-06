@@ -5,7 +5,7 @@ const userSchema = new mongoose.Schema({
   lastName: { type: String, required: true, trim: true, maxlength: 60 },
   email: { type: String, required: true, unique: true, lowercase: true, trim: true },
   password: { type: String, required: true, select: false },
-  profilePicture: { type: String, default: "" },
+  profilePicture: { type: String, maxlength: 1400000, default: "" },
   bio: { type: String, default: "", maxlength: 500 },
   university: { type: String, default: "" },
   city: { type: String, trim: true, maxlength: 80, default: "" },

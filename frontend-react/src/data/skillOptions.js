@@ -28,15 +28,15 @@ export const timeSlots = [
 ];
 
 export const skillCategories = [
-  { value: "technology", label: "Technologie", icon: "fa-solid fa-laptop-code", background: "#dbeafe", color: "#3b82f6" },
-  { value: "music", label: "Musique", icon: "fa-solid fa-music", background: "#f3e8ff", color: "#a855f7" },
-  { value: "languages", label: "Langues", icon: "fa-solid fa-language", background: "#d1fae5", color: "#10b981" },
-  { value: "art_design", label: "Art & Design", icon: "fa-solid fa-palette", background: "#fce7f3", color: "#ec4899" },
-  { value: "sports", label: "Sport", icon: "fa-solid fa-dumbbell", background: "#ffedd5", color: "#f97316" },
-  { value: "cooking", label: "Cuisine", icon: "fa-solid fa-utensils", background: "#fef9c3", color: "#ca8a04" },
-  { value: "sciences", label: "Sciences", icon: "fa-solid fa-flask", background: "#ccfbf1", color: "#14b8a6" },
-  { value: "literature", label: "Littérature", icon: "fa-solid fa-book", background: "#fef3c7", color: "#f59e0b" },
-  { value: "other", label: "Autres", icon: "fa-solid fa-star", background: "#cffafe", color: "#06b6d4" }
+  { value: "technology", label: "Technologie", icon: "fa-solid fa-laptop-code", background: "#ede9fe", color: "#6d28d9" },
+  { value: "music", label: "Musique", icon: "fa-solid fa-music", background: "#f3e8ff", color: "#7e22ce" },
+  { value: "languages", label: "Langues", icon: "fa-solid fa-language", background: "#fff0db", color: "#c2410c" },
+  { value: "art_design", label: "Art & Design", icon: "fa-solid fa-palette", background: "#fae8ff", color: "#a21caf" },
+  { value: "sports", label: "Sport", icon: "fa-solid fa-dumbbell", background: "#ffedd5", color: "#c2410c" },
+  { value: "cooking", label: "Cuisine", icon: "fa-solid fa-utensils", background: "#fef3c7", color: "#b45309" },
+  { value: "sciences", label: "Sciences", icon: "fa-solid fa-flask", background: "#ede9fe", color: "#7c3aed" },
+  { value: "literature", label: "Littérature", icon: "fa-solid fa-book", background: "#fff7ed", color: "#ea580c" },
+  { value: "other", label: "Autres", icon: "fa-solid fa-star", background: "#f3e8ff", color: "#9333ea" }
 ];
 
 export const categoryByValue = Object.fromEntries(skillCategories.map((category) => [category.value, category]));

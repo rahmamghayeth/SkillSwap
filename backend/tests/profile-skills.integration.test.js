@@ -126,7 +126,7 @@ databaseTest("GET and PUT /users/me update profile fields only and validate prof
       bio: "Compiler pioneer",
       university: "Yale",
       city: "New Haven",
-      profilePicture: "https://example.com/grace.png",
+      profilePicture: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9Jd0YAAAAASUVORK5CYII=",
       email: "changed@example.com",
       role: "admin",
       status: "suspended"
@@ -144,6 +144,7 @@ databaseTest("GET and PUT /users/me update profile fields only and validate prof
   assert.equal(updated.body.user.role, "student");
   assert.equal(updated.body.user.status, "active");
   assert.equal(updated.body.user.email, registered.body.user.email);
+  assert.match(updated.body.user.profilePicture, /^data:image\/png;base64,/);
   assert.equal(invalidPicture.status, 400);
   assert.equal(invalidPicture.body.code, "VALIDATION_ERROR");
 });
