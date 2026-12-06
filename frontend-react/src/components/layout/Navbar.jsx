@@ -64,10 +64,8 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-8" aria-label="Navigation principale">
         <Link to="/" className="flex items-center gap-2 text-xl font-bold text-ink" onClick={closeMenu}>
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand text-ink" aria-hidden="true">
-            <i className="fa-solid fa-arrows-rotate" />
-          </span>
-          SkillSwap
+          <img src="/linkup-icon.png" alt="" className="h-10 w-10 object-contain" />
+          LinkUp
         </Link>
         <div className="hidden items-center gap-2 md:flex">{renderLinks()}</div>
         <button type="button" className="rounded-lg p-2 text-ink focus:outline-none focus:ring-4 focus:ring-brand-soft md:hidden" aria-expanded={isOpen} aria-controls="mobile-navigation" aria-label="Afficher la navigation" onClick={() => setIsOpen((current) => !current)}>

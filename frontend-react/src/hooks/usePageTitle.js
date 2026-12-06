@@ -3,7 +3,7 @@ import { useEffect } from "react";
 export default function usePageTitle(title) {
   useEffect(() => {
     const previous = document.title;
-    document.title = `SkillSwap · ${title}`;
+    document.title = `LinkUp · ${title}`;
     return () => { document.title = previous; };
   }, [title]);
 }

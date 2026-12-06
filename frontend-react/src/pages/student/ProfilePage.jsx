@@ -5,7 +5,7 @@ import { updateMe } from "../../services/user.service";
 import { card } from "../../styles";
 
 function profileFieldMessage(field) {
-  const messages = { firstName: "Le prénom est invalide.", lastName: "Le nom est invalide.", university: "L'université est invalide.", city: "La ville est invalide.", bio: "La biographie est invalide.", profilePicture: "L'URL de la photo est invalide." };
+  const messages = { firstName: "Le prénom est invalide.", lastName: "Le nom est invalide.", university: "L'université est invalide.", city: "La ville est invalide.", bio: "La biographie est invalide.", profilePicture: "La photo de profil est invalide." };
   return messages[field] || "Cette information est invalide.";
 }
 

@@ -17,10 +17,10 @@ export const homeSteps = [
 ];
 
 export const homeCategories = [
-  { title: "Technologie", icon: "fa-solid fa-code", className: "bg-[#dbeafe] text-[#3b82f6]" },
-  { title: "Musique", icon: "fa-solid fa-music", className: "bg-[#f3e8ff] text-[#a855f7]" },
-  { title: "Langues", icon: "fa-solid fa-language", className: "bg-[#d1fae5] text-[#10b981]" },
-  { title: "Art & Design", icon: "fa-solid fa-palette", className: "bg-[#fce7f3] text-[#ec4899]" },
-  { title: "Académique", icon: "fa-solid fa-graduation-cap", className: "bg-[#fef3c7] text-[#f59e0b]" },
-  { title: "Autres", icon: "fa-solid fa-shapes", className: "bg-[#cffafe] text-[#06b6d4]" }
+  { title: "Technologie", icon: "fa-solid fa-code", className: "bg-[#ede9fe] text-[#6d28d9]" },
+  { title: "Musique", icon: "fa-solid fa-music", className: "bg-[#f3e8ff] text-[#7e22ce]" },
+  { title: "Langues", icon: "fa-solid fa-language", className: "bg-[#fff0db] text-[#c2410c]" },
+  { title: "Art & Design", icon: "fa-solid fa-palette", className: "bg-[#fae8ff] text-[#a21caf]" },
+  { title: "Académique", icon: "fa-solid fa-graduation-cap", className: "bg-[#fff7ed] text-[#ea580c]" },
+  { title: "Autres", icon: "fa-solid fa-shapes", className: "bg-[#ede9fe] text-[#7c3aed]" }
 ];

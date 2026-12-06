@@ -15,7 +15,7 @@ export default function HomePage() {
           <h1 className="mt-6 max-w-3xl text-4xl font-bold leading-tight text-ink sm:text-5xl lg:text-6xl">
             Échangez vos compétences, <span className="relative z-0 inline-block whitespace-nowrap before:absolute before:inset-x-0 before:bottom-1 before:-z-10 before:h-4 before:bg-brand">grandissez ensemble</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-lg text-ink-soft">SkillSwap relie les étudiants qui souhaitent apprendre, transmettre et progresser grâce à l'entraide.</p>
+          <p className="mt-6 max-w-2xl text-lg text-ink-soft">LinkUp relie les étudiants qui souhaitent apprendre, transmettre et progresser grâce à l'entraide.</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             {status === "authenticated" ? (
               <Link to={spacePath} className={btn}>Mon espace</Link>

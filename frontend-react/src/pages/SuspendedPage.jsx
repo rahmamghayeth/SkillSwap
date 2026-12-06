@@ -9,7 +9,7 @@ export default function SuspendedPage() {
           <i className="fa-solid fa-ban text-2xl" aria-hidden="true" />
         </span>
         <h1 className="mt-5 text-3xl font-bold text-ink">Votre compte est suspendu</h1>
-        <p className="mt-3 text-ink-soft">Votre accès à SkillSwap est actuellement limité. Contactez l'équipe si vous pensez qu'il s'agit d'une erreur.</p>
+        <p className="mt-3 text-ink-soft">Votre accès à LinkUp est actuellement limité. Contactez l'équipe si vous pensez qu'il s'agit d'une erreur.</p>
         <Link to="/" className={btn + " mt-7"}>Retour à l'accueil</Link>
       </div>
     </section>
