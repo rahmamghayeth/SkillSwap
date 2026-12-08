@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SkillSwap : échange de compétences entre étudiants.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<title>Publier une annonce – SkillSwap</title>
+</head>
+<body data-page="publier">
+<div id="site-nav"></div>
+<main>
+  <div class="page-header"><h1>Publier une annonce</h1><p>Partagez vos compétences avec la communauté</p></div>
+  <div class="form-wrap">
+    <div class="stepper" aria-hidden="true"><div class="step-indicator active">1</div><div class="step-indicator">2</div><div class="step-indicator">3</div><div class="step-indicator">4</div><div class="step-indicator">5</div></div>
+    <p id="step-desc" aria-live="polite"></p>
+    <form id="publier-form" class="card form-card" novalidate>
+      <div class="form-step active">
+        <h2>Que souhaitez-vous faire ?</h2>
+        <div class="choices">
+          <button type="button" class="card choice" data-type="propose"><span>📚</span><h3>Je propose</h3><p>J'enseigne une compétence que je maîtrise</p></button>
+          <button type="button" class="card choice" data-type="cherche"><span>🔍</span><h3>Je cherche</h3><p>Je cherche quelqu'un pour m'enseigner</p></button>
+        </div>
+        <input type="hidden" name="type" id="type" required>
+      </div>
+      <div class="form-step">
+        <h2>Quelle compétence ?</h2>
+        <div class="form-group"><label for="domaine">Domaine</label><select id="domaine" name="domaine" required><option value="">Sélectionnez un domaine</option></select></div>
+        <div class="form-group"><label for="competence">Compétence précise</label><input id="competence" name="competence" placeholder="Guitare acoustique, Photoshop, espagnol…" required></div>
+        <div class="form-group"><label for="niveau">Niveau</label><select id="niveau" name="niveau" required><option value="">Sélectionnez un niveau</option><option>Débutant</option><option>Intermédiaire</option><option>Avancé</option><option>Expert</option></select></div>
+      </div>
+      <div class="form-step">
+        <h2>Décrivez votre annonce</h2>
+        <div class="form-group"><label for="titre">Titre</label><input id="titre" name="titre" maxlength="80" placeholder="Cours de guitare pour débutants" required></div>
+        <div class="form-group"><label for="description">Description</label><textarea id="description" name="description" rows="5" maxlength="500" placeholder="Ce que vous proposez ou cherchez, en quelques phrases" required></textarea></div>
+        <div class="form-group"><label for="echange">Ce que vous voulez en échange</label><input id="echange" name="echange" placeholder="Cours d'espagnol, aide en mathématiques…" required></div>
+      </div>
+      <div class="form-step">
+        <h2>Vos disponibilités</h2>
+        <div class="form-group"><label id="jours-l">Jours disponibles</label><div class="checks" role="group" aria-labelledby="jours-l">
+          <label class="check"><input type="checkbox" name="jours" value="lundi"> Lundi</label><label class="check"><input type="checkbox" name="jours" value="mardi"> Mardi</label><label class="check"><input type="checkbox" name="jours" value="mercredi"> Mercredi</label><label class="check"><input type="checkbox" name="jours" value="jeudi"> Jeudi</label><label class="check"><input type="checkbox" name="jours" value="vendredi"> Vendredi</label><label class="check"><input type="checkbox" name="jours" value="samedi"> Samedi</label><label class="check"><input type="checkbox" name="jours" value="dimanche"> Dimanche</label></div></div>
+        <div class="form-group"><label for="horaires">Horaires préférés</label><select id="horaires" name="horaires" required><option value="">Sélectionnez vos horaires</option><option>Matin (8h-12h)</option><option>Après-midi (12h-18h)</option><option>Soir (18h-22h)</option><option>Week-end</option><option>Flexible</option></select></div>
+        <div class="form-group"><label for="mode">Mode de rencontre</label><select id="mode" name="mode" required><option value="">Sélectionnez le mode</option><option>Présentiel</option><option>En ligne</option><option>Présentiel ou en ligne</option></select></div>
+      </div>
+      <div class="form-step">
+        <h2>Vérifiez votre annonce</h2>
+        <div id="preview"></div>
+        <p class="muted" style="margin-top:1rem">Elle sera visible par tous les membres de SkillSwap.</p>
+      </div>
+      <p id="form-error" role="alert"></p>
+      <div class="form-buttons">
+        <button type="button" id="prev" class="btn btn-outline" hidden>Précédent</button>
+        <span style="flex:1"></span>
+        <button type="button" id="next" class="btn btn-primary">Suivant</button>
+        <button type="submit" id="submit" class="btn btn-primary" hidden>Publier l'annonce</button>
+      </div>
+    </form>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
